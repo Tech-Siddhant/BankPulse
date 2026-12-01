@@ -1,0 +1,50 @@
+create table dim_date (
+date_key int primary key,
+transaction_hour int not null,
+transaction_day int not null
+);
+
+create table dim_transaction_type(
+type_key serial primary key,
+transaction_type varchar (20) not null unique
+);
+
+create table dim_account (
+account_key serial primary key,
+account_id varchar(30) not null unique,
+account_prefix char(1) not null
+);
+
+
+CREATE TABLE fact_transactions (
+    transaction_id VARCHAR(20) PRIMARY KEY,
+    date_key INT NOT NULL REFERENCES dim_date(date_key),
+    type_key INT NOT NULL REFERENCES dim_transaction_type(type_key),
+    source_account_key INT NOT NULL REFERENCES dim_account(account_key),
+    destination_account_key INT NOT NULL REFERENCES dim_account(account_key),
+    amount NUMERIC(15, 2) NOT NULL CHECK (amount >= 0),
+    log_amount DOUBLE PRECISION NOT NULL,
+    is_fraud SMALLINT NOT NULL CHECK (is_fraud IN (0, 1)),
+    is_flagged_fraud SMALLINT NOT NULL CHECK (is_flagged_fraud IN (0, 1))
+);
+
+CREATE TABLE data_quality_log (
+    rule_id SERIAL PRIMARY KEY,
+    rule_name VARCHAR(50) NOT NULL,
+    total_rows INT NOT NULL,
+    failed_rows INT NOT NULL,
+    passed_rows INT NOT NULL,
+    status VARCHAR(10) NOT NULL,
+    checked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+create index idx_fact_date_key on fact_transactions(date_key);
+create index idx_fact_type_key on fact_transactions(type_key);
+create index idx_fact_source_account on fact_transactions(source_account_key);
+create index idx_fact_is_fraud on fact_transactions(is_fraud);
+
+
+select * from dim_date
+select * from dim_account
+select * from dim_transaction_type
+select * from fact_transactions
