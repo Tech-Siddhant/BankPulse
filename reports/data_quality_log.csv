@@ -1,7 +1,3 @@
-rule_name,total_rows,failed_rows,passed_rows,status
-non_negative_amount,500000,0,500000,PASS
-valid_transaction_type,500000,0,500000,PASS
-binary_fraud_label,500000,0,500000,PASS
-non_null_accounts,500000,0,500000,PASS
-valid_step_range,500000,0,500000,PASS
-no_exact_duplicates,500000,0,500000,PASS
+version https://git-lfs.github.com/spec/v1
+oid sha256:e373d3c6ab86494a2e91db137ddeb21cc1967a729c094dcb54971c775ed455ba
+size 295

@@ -1,5 +1,0 @@
-transaction_id,step,type,amount,fraud_probability,predicted_fraud
-NEW_0001,744,PAYMENT,450.0,0.0,0
-NEW_0002,744,TRANSFER,5000.0,0.9025,1
-NEW_0003,747,TRANSFER,1800000.0,0.9025,1
-NEW_0004,748,CASH_OUT,950000.0,0.9025,1
